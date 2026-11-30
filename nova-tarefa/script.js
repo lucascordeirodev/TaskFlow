@@ -1,34 +1,49 @@
-const usuarioLogado = JSON.parse(sessionStorage.getItem('usuarioLogado'));
 
-if (!usuarioLogado) {
-    window.location.href = '../Login/login.html';
-}
+const formulario = document.getElementById("formTarefas");
+const nomeTarefa = document.getElementById("nomeTarefa");
+const descricaoTarefa = document.getElementById("descricaoTarefa");
+const dataInicio = document.getElementById("dataInicio");
+const dataConclusao = document.getElementById("dataConclusao");
+const mensagem = document.getElementById("mensagem");
 
-const formTarefas = document.querySelector('form')
+formulario.addEventListener("submit", function(event){
 
-formTarefas.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const titulo = document.getElementById('nomeTarefa').value.trim();
-    const descricao = document.getElementById('descricaoTarefa').value.trim();
-    const dataInicio = document.getElementById('dataInicio').value;
-    const dataConclusao = document.getElementById('dataConclusao').value;
+    const nome = nomeTarefa.value.trim();
+    const descricao = descricaoTarefa.value.trim();
+    const inicio = dataInicio.value;
+    const conclusao = dataConclusao.value;
+    const mensagem = mensagem.value;
 
-    if (dataConclusao < dataInicio) {
-        alert("Digite uma data válida")
+    if (conclusao < inicio) {
+        mensagem.textContent = "A data de conclusão não pode ser antes da data de início.";
         return;
-    }  
+    }
 
-    const tarefasCadastradas = JSON.parse(localStorage.getItem('tarefas')) || [];
+    let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
 
-    const novaTarefa = { titulo, descricao, dataInicio, dataConclusao,
-        id: Date.now(), usuarioEmail: usuarioLogado.emailUsuario, concluida: false
+    const novaTarefa = {
+        id: Date.now(),
+        nome: nome,
+        descricao: descricao,
+        dataInicio: inicio,
+        dataConclusao: conclusao,
+        concluida: false
     };
 
-    tarefasCadastradas.push(novaTarefa);
+    tarefas.push(novaTarefa);
 
-    localStorage.setItem('tarefas', JSON.stringify(tarefasCadastradas));
+    localStorage.setItem("tarefas", JSON.stringify(tarefas));
 
-    alert('Tarefa cadastrada com sucesso!')
-    window.location.href='../Tarefas/Tarefas.html';
-})
+    mensagem.style.color = "green";
+    mensagem.textContent = "Tarefa cadastrada com sucesso!";
+
+    formulario.reset();
+
+    setTimeout(() =>{
+     window.location.href = "../Tarefas/Tarefas.html";
+
+    }, 1500);
+
+});
