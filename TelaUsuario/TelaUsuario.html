@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,10 +8,13 @@
 </head>
 <body>
     <header>
-        <img src="../img/TaskFlow Gradient Logo.png" alt="Logo do TaskFlow">
+         <a href="../TelaInicio/index.html">
+           <img src="../img/TaskFlow Gradient Logo.png" alt="Logo do TaskFlow">
+         </a>
+
 
         <nav>
-            <a href="./index.html">Início</a>
+            <a href="../TelaInicio/index.html">Início</a>
             <a href="../nova-tarefa/index.html">Nova Tarefa</a>
             <a href="../tarefas/index.html">Tarefas</a>
             <a href="../TelaUsuario/TelaUsuario.html">Perfil</a>
@@ -24,10 +27,28 @@
             <h2>Meu Perfil</h2>
 
            
-            <div class="avatar">
-               F
-            </div>
+           <div class="avatar" id="avatar">F</div>
+           <div class="resumo">
+    <div class="resumo-item">
+        <strong id="totalTarefas">0</strong>
+        <span>Total</span>
+    </div>
+    <div class="resumo-item">
+        <strong id="totalConcluidas">0</strong>
+        <span>Concluídas</span>
+    </div>
+    <div class="resumo-item">
+        <strong id="totalPendentes">0</strong>
+        <span>Pendentes</span>
+    </div>
+</div>
 
+<div class="progresso">
+    <p id="textoProgresso">0% concluído</p>
+    <div class="barra">
+        <div id="barraPreenchida"></div>
+    </div>
+</div>
             <div class="perfil-info">
 
                 <div>
@@ -35,25 +56,20 @@
                  <input type="text" id="nome" name="nome" placeholder="Digite seu nome">
                 </div>
 
-                <div>
-                    <label for="email">Email:</label>
-                       <input type="email" id="email" name="email"
-                    placeholder="Digite seu email">
-                </div>
-
+                <input type="email" id="email" name="email" readonly>
             </div>
 
-            <div class="perfil-acoes">
-                <button type="button" class="btn-editar">
-                    Editar perfil
-                </button>
-                
-           <button type="button" class="btn-sair"
-              onclick="window.location.href='../TelaInicio/index.html'">
-                Sair da conta
-            </button>
+           <div class="perfil-acoes">
 
-            </div>
+    <button type="button" class="btn-editar" id="btnSalvar">
+        Salvar alterações
+    </button>
+
+    <button type="button" class="btn-sair" id="btnSair">
+      Sair da conta
+    </button>
+
+       </div>
             
         </section>
     </main>
