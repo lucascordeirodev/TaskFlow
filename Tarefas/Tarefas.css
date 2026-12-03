@@ -33,6 +33,7 @@ nav a{
     color:white;
     text-decoration: none;
     font-weight: bold;
+    margin-left: 15px;
 }
 
 main {
@@ -60,7 +61,7 @@ main p{
 }
 
 .tarefas-header h1 {
-    color: #6554d9;
+    color: #883de5;
     font-size: 30px;
     margin-bottom: 10px;
 }
@@ -94,6 +95,7 @@ main p{
     font-size: 14px;
     cursor: pointer;
     transition: 0.3s;
+    font-weight: bold;
 }
 
 .filtros button.ativo {
@@ -102,13 +104,13 @@ main p{
 }
 
 .filtros button:hover {
-    background-color: #6554d9;
+    background-color: #883de5;
     color: #ffffff;
 }
 
 .btn-nova-tarefa {
     padding: 12px 22px;
-    background-color: #6554d9;
+    background-color: #883de5;
     color: #ffffff;
     text-decoration: none;
     border-radius: 8px;
@@ -119,7 +121,7 @@ main p{
 }
 
 .btn-nova-tarefa:hover {
-    background-color: #5142bd;
+    background-color: #6a2cb5;
 }
 
 .lista-tarefas {
@@ -158,6 +160,12 @@ main p{
 .tarefa-info p {
     color: #777777;
     font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.tarefa-info small {
+    color: #999999;
+    font-size: 12px;
 }
 
 .status {
@@ -195,6 +203,7 @@ main p{
     white-space: nowrap;
 }
 
+/* ESTILOS DOS BOTÕES (Agora eles vão funcionar porque o JS manda a classe) */
 .btn-concluir {
     border: 1px solid #168b63;
     color: #168b63;
@@ -225,8 +234,8 @@ main p{
     color: #ffffff;
 }
 
+/* RESPONSIVIDADE */
 @media (max-width: 850px) {
-
     .tarefas-controles {
         flex-direction: column;
         align-items: flex-start;
@@ -246,7 +255,6 @@ main p{
 }
 
 @media (max-width: 480px) {
-
     main {
         padding: 25px 12px;
     }

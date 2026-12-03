@@ -3,8 +3,8 @@ const formCadastro = document.querySelector('form');
 formCadastro.addEventListener('submit', (event) => {
     event.preventDefault(); 
 
-    const nome = document.getElementById('nome').value;
-    const email = document.getElementById('email').value;
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
     const senha = document.getElementById('senha').value;
     const confirmarSenha = document.getElementById('confirmarSenha').value;
 

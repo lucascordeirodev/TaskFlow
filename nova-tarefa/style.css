@@ -1,4 +1,4 @@
-/*Remove as margens padoes do navegador*/
+
 *{
     margin: 0;
     padding: 0;
@@ -10,23 +10,21 @@ body{
     color:#333;
 }
 header{
-    background-color: #6558d3;
+    background-color: #883de5;
     color:white;
     padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    font-weight: 300;
     img{
-        width: 180px;
+        width: 150px;
         height: auto;
-        max-height: 60px;
+        max-height: 80px;
         object-fit: contain;
         display: block;
     }
 }
-
-
-
 header h1{
     font-size: 24px;
 }
@@ -48,7 +46,7 @@ main{
 }
 
 main h2{
-    color: #6558d3;
+    color: #883de5;
     margin-bottom: 15px;
 }
 
@@ -69,18 +67,25 @@ form input{
     font-size: 15px;
 }
 
-textarea {
+form textarea {
     width: 100%;
-    resize: vertical;
-    margin-bottom: 20px;
     padding: 12px;
-    inherits: true;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+header img {
+    height: 40px;
 }
 
 form button{
     width: 100%;
     padding: 13px;
-    background-color: #6558d3;
+    background-color: #883de5;
     color:white;
     border:none;
     border-radius: 6px;
@@ -88,7 +93,7 @@ form button{
     cursor:pointer
 }
 form button:hover{
-    background-color: #4e3bb5;
+    background-color: #883de5;
 }
 
 #prioridadeTarefa {

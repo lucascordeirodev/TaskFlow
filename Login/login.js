@@ -13,7 +13,7 @@ const formLogin = document.querySelector('form');
 formLogin.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const emailUsuario = document.getElementById('email').value.trim();
+    const emailUsuario = document.getElementById('email').value.trim().toLowerCase();
     const senhaUsuario = document.getElementById('senha').value;
     const lembraCheckbox = document.getElementById('lembrar').checked;
 
