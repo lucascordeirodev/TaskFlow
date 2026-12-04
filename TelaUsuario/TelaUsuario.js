@@ -1,66 +1,95 @@
-const usuarioLogado = JSON.parse(sessionStorage.getItem('usuarioLogado'));
+const campoNome = document.getElementById("nome");
+const campoEmail = document.getElementById("email");
+const avatar = document.getElementById("avatar");
+const btnSalvar = document.getElementById("btnSalvar");
+const btnSair = document.getElementById("btnSair");
 
-if (!usuarioLogado) {
-    window.location.href = '../Login/login.html';
+const sessao = JSON.parse(sessionStorage.getItem("usuarioLogado"));
+const emailLogado = sessao ? sessao.emailUsuario : null;
+
+if (!emailLogado) {
+    window.location.href = "../Login/login.html";
 }
 
-const inputNome = document.getElementById('nome');
-const inputEmail = document.getElementById('email');
-const avatarInicial = document.getElementById('avatarInicial');
-const btnSalvar = document.getElementById('btnSalvar');
-const btnSair = document.getElementById('btnSair');
+const CHAVE_TAREFAS = "tarefas_" + emailLogado;
 
-function carregarDadosPerfil() {
-    inputNome.value = usuarioLogado.nomeUsuario || usuarioLogado.nome || '';
-    inputEmail.value = usuarioLogado.emailUsuario || '';
+function carregarUsuarios() {
+    return JSON.parse(localStorage.getItem("usuarios")) || [];
+}
 
-    const textoBase = inputNome.value || inputEmail.value;
-    if (textoBase) {
-        avatarInicial.textContent = textoBase.charAt(0).toUpperCase();
+function atualizarAvatar(nome) {
+    if (nome.trim() === "") {
+        avatar.textContent = "?";
+        return;
     }
+    avatar.textContent = nome.trim()[0].toUpperCase();
 }
 
-btnSalvar.addEventListener('click', () => {
-    const novoNome = inputNome.value.trim();
-    const novoEmail = inputEmail.value.trim();
+function carregarPerfil() {
+    const usuario = carregarUsuarios().find(function(u) {
+        return u.email === emailLogado;
+    });
 
-    if (novoNome === '' || novoEmail === '') {
-        alert('Preencha todos os campos!');
+    if (!usuario) {
         return;
     }
 
-    const emailAntigo = usuarioLogado.emailUsuario;
+    campoNome.value = usuario.nome;
+    campoEmail.value = usuario.email;
+    atualizarAvatar(usuario.nome);
+}
 
-    const usuariosCadastrados = JSON.parse(localStorage.getItem('usuarios')) || [];
-    const usuarioEncontrado = usuariosCadastrados.find((u) => u.email === emailAntigo);
+function carregarResumo() {
+    const tarefas = JSON.parse(localStorage.getItem(CHAVE_TAREFAS)) || [];
 
-    if (usuarioEncontrado) {
-        usuarioEncontrado.nome = novoNome;
-        usuarioEncontrado.email = novoEmail;
-        localStorage.setItem('usuarios', JSON.stringify(usuariosCadastrados));
+    const total = tarefas.length;
+
+    const concluidas = tarefas.filter(function(tarefa) {
+        return tarefa.concluida === true;
+    }).length;
+
+    const pendentes = total - concluidas;
+
+    let porcentagem = 0;
+    if (total > 0) {
+        porcentagem = Math.round((concluidas / total) * 100);
     }
 
-    if (emailAntigo !== novoEmail) {
-        const todasTarefas = JSON.parse(localStorage.getItem('tarefas')) || [];
-        todasTarefas.forEach((tarefa) => {
-            if (tarefa.usuarioEmail === emailAntigo) {
-                tarefa.usuarioEmail = novoEmail;
-            }
-        });
-        localStorage.setItem('tarefas', JSON.stringify(todasTarefas));
+    document.getElementById("totalTarefas").textContent = total;
+    document.getElementById("totalConcluidas").textContent = concluidas;
+    document.getElementById("totalPendentes").textContent = pendentes;
+    document.getElementById("textoProgresso").textContent = porcentagem + "% concluído";
+    document.getElementById("barraPreenchida").style.width = porcentagem + "%";
+}
+
+btnSalvar.addEventListener("click", function() {
+    const nome = campoNome.value.trim();
+
+    if (nome === "") {
+        alert("Digite seu nome.");
+        return;
     }
 
-    usuarioLogado.nomeUsuario = novoNome;
-    usuarioLogado.emailUsuario = novoEmail;
-    sessionStorage.setItem('usuarioLogado', JSON.stringify(usuarioLogado));
+    const usuarios = carregarUsuarios();
 
-    avatarInicial.textContent = novoNome.charAt(0).toUpperCase();
-    alert('Alterações salvas com sucesso!');
+    const usuario = usuarios.find(function(u) {
+        return u.email === emailLogado;
+    });
+
+    usuario.nome = nome;
+
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+    atualizarAvatar(nome);
+    alert("Alterações salvas com sucesso!");
 });
 
-btnSair.addEventListener('click', () => {
-    sessionStorage.removeItem('usuarioLogado');
-    window.location.href = '../Login/login.html';
+btnSair.addEventListener("click", function() {
+    sessionStorage.removeItem("usuarioLogado");
+    window.location.href = "../TelaInicio/index.html";
 });
 
-carregarDadosPerfil();
+if (emailLogado) {
+    carregarPerfil();
+    carregarResumo();
+}

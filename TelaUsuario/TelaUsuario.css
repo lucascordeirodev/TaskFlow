@@ -4,33 +4,32 @@
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: Arial, sans-serif;
     background-color: #f4f5fa;
-    color:#333;
-}header{
-    background-color: #6558d3;
-    color:white;
+    color: #333;
+}
+
+header {
+    background-color: #883de5;
+    color: white;
     padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    img{
-        width: 180px;
-        height: auto;
-        max-height: 60px;
-        object-fit: contain;
-        display: block;
-    }
+    font-weight: 300;
 }
 
-header h1{
-    font-size: 24px;
+header img {
+    width: 150px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
 }
 
-nav a{
-    padding: 0px 10px 0px 10px;
-    color:white;
+nav a {
+    padding: 0 10px;
+    color: white;
     text-decoration: none;
     font-weight: bold;
 }
@@ -40,7 +39,6 @@ main {
     justify-content: center;
     padding: 50px 20px;
 }
-
 
 .perfil-card {
     width: 100%;
@@ -53,126 +51,24 @@ main {
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
-
 .perfil-card h2 {
     font-size: 26px;
     margin-bottom: 25px;
     color: #883de5;
 }
 
-
 .avatar {
     width: 100px;
     height: 100px;
     margin: 0 auto 25px;
     border-radius: 50%;
-    background-color: #6558d3;
+    background-color: #883de5;
     color: white;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     font-size: 38px;
     font-weight: bold;
-}
-
-
-.perfil-info {
-    text-align: left;
-    margin-top: 20px;
-}
-
-.perfil-info div {
-    margin-bottom: 20px;
-}
-
-
-.perfil-info label {
-    display: block;
-    margin-bottom: 8px;
-    color: #333;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-
-.perfil-info p {
-    background-color: #f4f5fa;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    padding: 12px;
-    color: #333;
-    font-size: 15px;
-}
-
-.perfil-info input {
-    width: 100%;
-    padding: 12px;
-    background-color: #f4f5fa;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-    color: #333;
-}
-
-.perfil-acoes {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 30px;
-}
-
-
-.perfil-acoes button {
-    width: 100%;
-    padding: 13px;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-
-.btn-editar {
-    background-color: #883de5;
-    border: none;
-    color: white;
-}
-
-.btn-editar:hover {
-    background-color: #883de5;
-}
-
-
-.btn-sair {
-    background-color: transparent;
-    border: 1px solid #883de5;
-    color: #883de5;
-}
-
-.btn-sair:hover {
-    background-color: #883de5;
-    color: white;
-}
-
-
-@media (max-width: 480px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .perfil-card {
-        padding: 25px 20px;
-    }
-
-    .perfil-card h2 {
-        font-size: 22px;
-    }
-nav a {
-    margin-left: 20px;
 }
 
 .resumo {
@@ -224,4 +120,89 @@ nav a {
     border-radius: 10px;
     transition: width 0.5s;
 }
+
+.perfil-info {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.perfil-info div {
+    margin-bottom: 20px;
+}
+
+.perfil-info label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.perfil-info input {
+    width: 100%;
+    padding: 12px;
+    background-color: #f4f5fa;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #333;
+}
+
+.perfil-info input[readonly] {
+    color: #777;
+    cursor: not-allowed;
+}
+
+.perfil-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.perfil-acoes button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-editar {
+    background-color: #883de5;
+    border: none;
+    color: white;
+}
+
+.btn-editar:hover {
+    background-color: #6828c4;
+}
+
+.btn-sair {
+    background-color: transparent;
+    border: 1px solid #883de5;
+    color: #883de5;
+}
+
+.btn-sair:hover {
+    background-color: #883de5;
+    color: white;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .perfil-card {
+        padding: 25px 20px;
+    }
+
+    .perfil-card h2 {
+        font-size: 22px;
+    }
 }

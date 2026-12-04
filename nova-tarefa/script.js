@@ -12,19 +12,20 @@ const nomeTarefa = document.getElementById("nomeTarefa");
 const descricaoTarefa = document.getElementById("descricaoTarefa");
 const dataInicio = document.getElementById("dataInicio");
 const dataConclusao = document.getElementById("dataConclusao");
+const prioridadeTarefa = document.getElementById("prioridadeTarefa");
 const mensagem = document.getElementById("mensagem");
 
 formulario.addEventListener("submit", function(event){
 
     event.preventDefault();
 
-    const titulo = document.getElementById('nomeTarefa').value.trim();
-    const descricao = document.getElementById('descricaoTarefa').value.trim();
-    const dataInicio = document.getElementById('dataInicio').value;
-    const dataConclusao = document.getElementById('dataConclusao').value;
-    const prioridade = document.getElementById('prioridadeTarefa').value;
+    const titulo = nomeTarefa.value.trim();
+    const descricao = descricaoTarefa.value.trim();
+    const inicio = dataInicio.value;
+    const conclusao = dataConclusao.value;
+    const prioridade = prioridadeTarefa.value;
 
-    if (nome === "") {
+    if (titulo === "") {
         mensagem.style.color = "red";
         mensagem.textContent = "Digite um nome para a tarefa.";
         return;
@@ -36,14 +37,15 @@ formulario.addEventListener("submit", function(event){
         return;
     }
 
-    const novaTarefa = { 
-        titulo,
-        descricao, 
-        dataInicio, 
-        dataConclusao,
-        id: Date.now(), 
-        usuarioEmail: usuarioLogado.emailUsuario, 
-        prioridade,
+    let tarefas = JSON.parse(localStorage.getItem(CHAVE_TAREFAS)) || [];
+
+    const novaTarefa = {
+        id: Date.now(),
+        titulo: titulo,
+        descricao: descricao,
+        dataInicio: inicio,
+        dataConclusao: conclusao,
+        prioridade: prioridade,
         concluida: false
     };
 

@@ -4,36 +4,34 @@
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: Arial, sans-serif;
     background-color: #f4f5fa;
-    color:#333;
-}header{
-    background-color: #6558d3;
-    color:white;
+    color: #333;
+}
+
+header {
+    background-color: #883de5;
+    color: white;
     padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    img{
-        width: 180px;
-        height: auto;
-        max-height: 60px;
-        object-fit: contain;
-        display: block;
-    }
+    font-weight: 300;
 }
 
-header h1{
-    font-size: 24px;
+header img {
+    width: 150px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
 }
 
-nav a{
-    padding: 0px 10px 0px 10px;
-    color:white;
+nav a {
+    padding: 0 10px;
+    color: white;
     text-decoration: none;
     font-weight: bold;
-    margin-left: 15px;
 }
 
 main {
@@ -42,12 +40,12 @@ main {
     padding: 50px 20px;
 }
 
-main h2{
-    color: #6558d3;
+main h2 {
+    color: #883de5;
     margin-bottom: 15px;
 }
 
-main p{
+main p {
     margin-bottom: 25px;
 }
 
@@ -99,7 +97,7 @@ main p{
 }
 
 .filtros button.ativo {
-    background-color: #6554d9;
+    background-color: #883de5;
     color: #ffffff;
 }
 
@@ -203,7 +201,7 @@ main p{
     white-space: nowrap;
 }
 
-/* ESTILOS DOS BOTÕES (Agora eles vão funcionar porque o JS manda a classe) */
+/* Botões de ação (o JS manda a classe de cada um) */
 .btn-concluir {
     border: 1px solid #168b63;
     color: #168b63;
@@ -215,12 +213,12 @@ main p{
 }
 
 .btn-editar {
-    border: 1px solid #6554d9;
-    color: #6554d9;
+    border: 1px solid #883de5;
+    color: #883de5;
 }
 
 .btn-editar:hover {
-    background-color: #6554d9;
+    background-color: #883de5;
     color: #ffffff;
 }
 
@@ -234,7 +232,31 @@ main p{
     color: #ffffff;
 }
 
-/* RESPONSIVIDADE */
+/* Prioridade */
+.prioridade {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.prioridade.baixa {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.prioridade.media {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.prioridade.alta {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Responsividade */
 @media (max-width: 850px) {
     .tarefas-controles {
         flex-direction: column;
@@ -296,28 +318,4 @@ main p{
         padding: 10px 8px;
         font-size: 12px;
     }
-}
-
-.prioridade {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-
-.prioridade.baixa {
-    background-color: #e0f2fe;
-    color: #0369a1;
-}
-
-.prioridade.media {
-    background-color: #fef3c7;
-    color: #b45309;
-}
-
-.prioridade.alta {
-    background-color: #fee2e2;
-    color: #b91c1c;
 }

@@ -8,16 +8,15 @@
 </head>
 <body>
     <header>
-         <a href="../TelaInicio/index.html">
-           <img src="../img/TaskFlow Gradient Logo.png" alt="Logo do TaskFlow">
-         </a>
-
+        <a href="../TelaInicio/index.html">
+            <img src="../img/TaskFlow Gradient Logo.png" alt="Logo do TaskFlow">
+        </a>
 
         <nav>
             <a href="../TelaInicio/index.html">Início</a>
             <a href="../nova-tarefa/index.html">Nova Tarefa</a>
             <a href="../Tarefas/Tarefas.html">Tarefas</a>
-            <a href="../TelaUsuario/TelaUsuario.html">Perfil</a>
+            <a href="./TelaUsuario.html">Perfil</a>
         </nav>
     </header>
 
@@ -25,16 +24,30 @@
         <section class="perfil-card">
             <h2>Meu Perfil</h2>
 
-            <div class="avatar" id="avatarInicial">
-                U
+            <div class="avatar" id="avatar">U</div>
+
+            <div class="resumo">
+                <div class="resumo-item">
+                    <strong id="totalTarefas">0</strong>
+                    <span>Total</span>
+                </div>
+                <div class="resumo-item">
+                    <strong id="totalConcluidas">0</strong>
+                    <span>Concluídas</span>
+                </div>
+                <div class="resumo-item">
+                    <strong id="totalPendentes">0</strong>
+                    <span>Pendentes</span>
+                </div>
             </div>
 
-<div class="progresso">
-    <p id="textoProgresso">0% concluído</p>
-    <div class="barra">
-        <div id="barraPreenchida"></div>
-    </div>
-</div>
+            <div class="progresso">
+                <p id="textoProgresso">0% concluído</p>
+                <div class="barra">
+                    <div id="barraPreenchida"></div>
+                </div>
+            </div>
+
             <div class="perfil-info">
                 <div>
                     <label for="nome">Nome:</label>
@@ -43,7 +56,7 @@
 
                 <div>
                     <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" placeholder="Digite seu email">
+                    <input type="email" id="email" name="email" readonly>
                 </div>
             </div>
 
@@ -51,7 +64,7 @@
                 <button type="button" class="btn-editar" id="btnSalvar">
                     Salvar alterações
                 </button>
-                
+
                 <button type="button" class="btn-sair" id="btnSair">
                     Sair da conta
                 </button>
